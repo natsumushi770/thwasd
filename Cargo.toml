@@ -6,7 +6,7 @@ rust-version = "1.92"
 description = "A Windows keyboard remapper for Touhou Project"
 
 [target.'cfg(windows)'.dependencies]
-slint = { version = "=1.18.1", default-features = false, features = ["std", "backend-winit", "renderer-software", "compat-1-2"] }
+gpui = { version = "=0.2.2", default-features = false, features = ["windows-manifest"] }
 windows-sys = { version = "0.61.2", features = [
     "Win32_Foundation",
     "Win32_Graphics_Gdi",
@@ -18,7 +18,6 @@ windows-sys = { version = "0.61.2", features = [
 ] }
 
 [build-dependencies]
-slint-build = "=1.18.1"
 winresource = "0.1.34"
 
 [profile.release]

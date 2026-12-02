@@ -1,7 +1,7 @@
 # Touhou WASD
 
 Windows 10 / Windows 11 向けの東方Project用キーリマップアプリです。
-Rust と Slint で実装しています。
+Rust と GPUI で実装しています。
 
 ## ビルド・実行
 
@@ -60,15 +60,14 @@ Windows の `SendInput` は、より高い権限で動作するアプリへの�
 src/
   main.rs                       アプリの起動
   control_panel/
-    mod.rs                      Slint とサービスの接続・起動エラー表示
-    window.slint                トグルボタンだけの GUI
+    mod.rs                      GPUI によるトグルボタン GUI・サービス接続・起動エラー表示
   remapping/
     domain.rs                   対象名・対応表・キー押下状態のルール
     windows.rs                  Win32 キーフック・プロセス判定・入力送信
     tests.rs                    リマップ動作のテスト
 ```
 
-ドメインは Slint / Win32 に依存しません。UI と Win32 アダプターが内側のルールを利用し、
+ドメインは GPUI / Win32 に依存しません。UI と Win32 アダプターが内側のルールを利用し、
 この規模で不要なリポジトリ・DI コンテナー・インターフェース階層は設けていません。
 Win32 フックは専用スレッドで処理し、対象プロセスの判定をフォーカス単位でキャッシュします。
 入力はスキャンコードで送り、矢印には拡張キーフラグを指定します。
@@ -104,4 +103,4 @@ Win32 API の参考:
 [LowLevelKeyboardProc](https://learn.microsoft.com/en-us/windows/win32/winmsg/lowlevelkeyboardproc)、
 [SendInput](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendinput)、
 [KEYBDINPUT](https://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-keybdinput)。
-GUI の参考: [Slint Rust API](https://docs.slint.dev/latest/docs/rust/slint/)。
+GUI の参考: [GPUI](https://docs.rs/gpui/)。

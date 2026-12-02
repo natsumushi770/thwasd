@@ -53,6 +53,6 @@
 
 # 開発環境
 - プログラミング言語は Rust を用いる
-- GUI ライブラリは Slint を用いる
+- GUI ライブラリは GPUI を用いる
 - ディレクトリ構成には package by feature を用いる
 - Clean Architectureの依存方向は守るが、この小規模アプリに不要な抽象化は行わない

@@ -5,22 +5,21 @@
 ## プロジェクト
 
 Touhou WASD は、Windows 10 / Windows 11 向けの東方Project用キーリマップアプリ。
-Rust（edition 2024、Rust 1.92 以降）と Slint を使用する。
+Rust（edition 2024、Rust 1.92 以降）と GPUI を使用する。
 仕様は `spec/spec.md`、利用方法とビルド手順は `README.md` を参照する。
 
 ## 構成と依存方向
 
 - `src/main.rs`: アプリの起動。
-- `src/control_panel/mod.rs`: Slint とリマップサービスの接続、起動エラーの表示。
-- `src/control_panel/window.slint`: トグルボタンの GUI。
+- `src/control_panel/mod.rs`: GPUI によるトグルボタンの GUI、リマップサービスの接続、起動エラーの表示。
 - `src/remapping/domain.rs`: 対象プロセス名、キー対応表、押下状態の管理。
 - `src/remapping/windows.rs`: Win32 フック、アクティブウィンドウの検出、入力送信。
 - `src/remapping/tests.rs`: リマップ規則と状態遷移のテスト。
 - `tests/windows_input.rs`: 明示実行用の Windows デスクトップ統合テスト。
-- `build.rs`: Slint ファイルのコンパイル。
+- `build.rs`: Windows 用アイコンリソースの埋め込み。
 
 ディレクトリは機能単位（package by feature）で分ける。
-UI と Win32 アダプターはドメインの規則を利用し、ドメインは Slint や Win32 に依存させない。
+UI と Win32 アダプターはドメインの規則を利用し、ドメインは GPUI や Win32 に依存させない。
 この規模で不要な抽象化、DI コンテナー、インターフェース階層は追加しない。
 
 ## 実装上のルール
